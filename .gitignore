@@ -1,0 +1,11 @@
+
+# Agent Kit (local only, not committed)
+CLAUDE.md
+.claude/
+.agent-context/snapshot.md
+.agent-context/.last-discovery
+tasks/
+
+node_modules/
+
+coverage

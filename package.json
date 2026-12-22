@@ -1,0 +1,29 @@
+{
+  "name": "ramedina98",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generator of the SVG cards shown in the GitHub profile README",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "typecheck:test": "tsc --noEmit -p tsconfig.test.json",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "generate": "tsx src/index.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@types/node": "^24",
+    "@vitest/coverage-v8": "^4.1.10",
+    "eslint": "^9",
+    "eslint-plugin-security": "^4.2.1",
+    "globals": "^17.15.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.10"
+  }
+}
