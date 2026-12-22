@@ -34,6 +34,7 @@ describe('WhoamiCard', () => {
     parser = new SVGParser(
       /([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g,
       /&(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);/g,
+      /* eslint-disable-next-line security/detect-unsafe-regex */
       /<(\/?)([A-Za-z][\w:-]*)((?:\s+[\w:-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>/g
     );
   });

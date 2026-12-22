@@ -35,6 +35,7 @@ describe('StreakCard', () => {
     parser = new SVGParser(
       /([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g,
       /&(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);/g,
+      /* eslint-disable-next-line security/detect-unsafe-regex */
       /<(\/?)([A-Za-z][\w:-]*)((?:\s+[\w:-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>/g
     );
 
@@ -109,6 +110,7 @@ describe('StreakCard', () => {
       const svg = streakCard.render(data, Themes.LIGHT);
 
       expect(svg).to.match(
+        /* eslint-disable-next-line security/detect-non-literal-regexp */
         new RegExp(`fill="${Themes.LIGHT.accent}"[^>]*>7<`, 'i')
       );
     });

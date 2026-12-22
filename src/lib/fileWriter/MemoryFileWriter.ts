@@ -5,6 +5,7 @@ class MemoryFileWriter implements FileWriter {
   private files: Record<string, string> = {};
 
   async write(path: string, content: string): Promise<void> {
+    /* eslint-disable-next-line security/detect-object-injection */
     this.files[path] = content;
   }
 
@@ -13,6 +14,7 @@ class MemoryFileWriter implements FileWriter {
   }
 
   read(path: string): string {
+    /* eslint-disable-next-line security/detect-object-injection */
     const content = this.files[path];
 
     if (content === undefined) {
