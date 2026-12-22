@@ -9,3 +9,5 @@ tasks/
 node_modules/
 
 coverage
+
+.env
