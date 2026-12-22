@@ -46,7 +46,7 @@ class WhoamiCard implements Card {
     const x = PADDING;
 
     return [
-      SVGElements.text({ x, y: 52, size: 14, fill: theme.accent, content: '~ $ whoami' }),
+      SVGElements.text({ x, y: 52, size: 14, fill: theme.accent, content: 'whoami' }),
       SVGElements.text({
         x,
         y: 94,
