@@ -17,7 +17,10 @@ class Main {
     config.load();
     profile.validate();
 
-    const contributionsProvider = new GitHubContributionsProvider(config.getGitHubGraphQLURL(), config.getGitHubToken())
+    const contributionsProvider = new GitHubContributionsProvider(
+      config.getGitHubGraphQLURL(),
+      config.getGitHubToken()
+    );
 
     const useCase = new GenerateProfileCardsUseCase(
       contributionsProvider,
