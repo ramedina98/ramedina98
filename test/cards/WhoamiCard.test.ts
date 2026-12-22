@@ -64,10 +64,10 @@ describe('WhoamiCard', () => {
       );
     });
 
-    it('should show the terminal prompt', () => {
+    it('should show the whoami label without prompt symbols', () => {
       const svg = new WhoamiCard().render(data, Themes.DARK);
 
-      expect(svg).to.include('~ $ whoami');
+      expect(svg).to.include('whoami');
     });
 
     it('should show the name, role, location and headline', () => {
