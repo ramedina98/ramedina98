@@ -92,23 +92,23 @@ describe('GitHubContributionsProvider', () => {
       });
     });
 
-    it('should ask for the first window from createdAt to one year later', async () => {
+    it('should ask for the first window from the start of the createdAt day', async () => {
       await provider.fetch('ramedina98', new Date('2025-03-15T10:00:00Z'));
 
       expect(reader.read(spy.mock.calls[1]).variables).to.be.deep.equal({
         login: 'ramedina98',
-        from: '2022-08-10T12:00:00.000Z',
-        to: '2023-08-10T12:00:00.000Z'
+        from: '2022-08-10T00:00:00.000Z',
+        to: '2023-08-09T23:59:59.999Z'
       });
     });
 
-    it('should ask for the next window starting where the previous one ended', async () => {
+    it('should ask for the next window starting the day after the previous one', async () => {
       await provider.fetch('ramedina98', new Date('2025-03-15T10:00:00Z'));
 
       expect(reader.read(spy.mock.calls[2]).variables).to.be.deep.equal({
         login: 'ramedina98',
-        from: '2023-08-10T12:00:00.000Z',
-        to: '2024-08-10T12:00:00.000Z'
+        from: '2023-08-10T00:00:00.000Z',
+        to: '2024-08-09T23:59:59.999Z'
       });
     });
 
@@ -117,7 +117,7 @@ describe('GitHubContributionsProvider', () => {
 
       expect(reader.read(spy.mock.calls[3]).variables).to.be.deep.equal({
         login: 'ramedina98',
-        from: '2024-08-10T12:00:00.000Z',
+        from: '2024-08-10T00:00:00.000Z',
         to: '2025-03-15T10:00:00.000Z'
       });
     });
@@ -176,6 +176,33 @@ describe('GitHubContributionsProvider', () => {
         login: 'ramedina98',
         from: '2025-03-01T00:00:00.000Z',
         to: '2025-03-15T10:00:00.000Z'
+      });
+    });
+
+    it('should end a window starting on a leap day within one year', async () => {
+      spy
+        .mockReset()
+        .mockResolvedValueOnce(builder.jsonResponse(builder.graphQLBody({
+          createdAt: '2024-02-29T15:00:00Z'
+        })))
+        .mockResolvedValueOnce(builder.jsonResponse(builder.graphQLBody({
+          createdAt: '2024-02-29T15:00:00Z'
+        })))
+        .mockResolvedValueOnce(builder.jsonResponse(builder.graphQLBody({
+          createdAt: '2024-02-29T15:00:00Z'
+        })));
+
+      await provider.fetch('ramedina98', new Date('2025-06-01T10:00:00Z'));
+
+      expect(reader.read(spy.mock.calls[1]).variables).to.be.deep.equal({
+        login: 'ramedina98',
+        from: '2024-02-29T00:00:00.000Z',
+        to: '2025-02-28T23:59:59.999Z'
+      });
+      expect(reader.read(spy.mock.calls[2]).variables).to.be.deep.equal({
+        login: 'ramedina98',
+        from: '2025-03-01T00:00:00.000Z',
+        to: '2025-06-01T10:00:00.000Z'
       });
     });
 
