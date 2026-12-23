@@ -9,7 +9,8 @@ const buildData = () => ({
   role: 'Full-Stack Software Engineer',
   location: 'Guadalajara, Mexico (Remote)',
   headline: 'Product-minded full-stack engineer.',
-  website: 'https://richardmedina.dev'
+  website: 'https://richardmedina.dev',
+  timeZone: 'America/Mexico_City'
 });
 
 describe('Profile', () => {
@@ -23,12 +24,25 @@ describe('Profile', () => {
       expect(profile.getLocation()).to.be.equal('Guadalajara, Mexico (Remote)');
       expect(profile.getHeadline()).to.be.equal('Product-minded full-stack engineer.');
       expect(profile.getWebsite()).to.be.equal('https://richardmedina.dev');
+      expect(profile.getTimeZone()).to.be.equal('America/Mexico_City');
     });
   });
 
   describe('validate', () => {
     it('should not throw when every field is valid', () => {
       expect(() => new Profile(buildData()).validate()).not.to.throw();
+    });
+
+    it('should throw InvalidProfile when the time zone is empty', () => {
+      const profile = new Profile({ ...buildData(), timeZone: '' });
+
+      expect(() => profile.validate()).to.throw(InvalidProfile);
+    });
+
+    it('should throw InvalidProfile when the time zone does not exist', () => {
+      const profile = new Profile({ ...buildData(), timeZone: 'Mars/Olympus_Mons' });
+
+      expect(() => profile.validate()).to.throw(InvalidProfile);
     });
 
     it('should throw InvalidProfile when the login is empty', () => {

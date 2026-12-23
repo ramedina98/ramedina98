@@ -7,7 +7,8 @@ const profileConfig: ProfileData = {
   location: 'Guadalajara, Mexico (Remote)',
   headline: 'Product-minded full-stack engineer building event-driven backends, '
     + 'fintech integrations and AI-assisted workflows.',
-  website: 'https://richardmedina.dev'
+  website: 'https://richardmedina.dev',
+  timeZone: 'America/Mexico_City'
 };
 
 export default profileConfig;

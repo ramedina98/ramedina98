@@ -1,6 +1,11 @@
 class DateFormatter {
-  static toISODate(date: Date): string {
-    return date.toISOString().slice(0, 10);
+  static toISODate(date: Date, timeZone: string = 'UTC'): string {
+    return new Intl.DateTimeFormat('en-CA', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      timeZone
+    }).format(date);
   }
 
   static formatDay(value: string): string {

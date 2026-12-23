@@ -25,6 +25,16 @@ describe('StreakCalculator', () => {
       expect(streak.currentStart).to.be.equal('2025-03-13');
     });
 
+    it('should count a streak that ends after today as current', () => {
+      const streak = StreakCalculator.calculate([
+        { date: '2025-03-15', count: 1 },
+        { date: '2025-03-16', count: 2 }
+      ], '2025-03-15');
+
+      expect(streak.current).to.be.equal(2);
+      expect(streak.currentStart).to.be.equal('2025-03-15');
+    });
+
     it('should pick the longest streak among several', () => {
       const streak = StreakCalculator.calculate([
         { date: '2025-01-01', count: 1 },
