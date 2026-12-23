@@ -62,7 +62,7 @@ class StreakCalculator {
   private static pickCurrent(runs: Run[], today: string): Run | null {
     const last = runs.at(-1);
 
-    if (last && (last.end === today || last.end === StreakCalculator.shift(today, -1))) {
+    if (last && last.end >= StreakCalculator.shift(today, -1)) {
       return last;
     }
 

@@ -19,7 +19,8 @@ describe('StreakCard', () => {
         role: 'Full-Stack Software Engineer',
         location: 'Guadalajara, Mexico (Remote)',
         headline: 'Backend engineer',
-        website: 'https://richardmedina.dev'
+        website: 'https://richardmedina.dev',
+        timeZone: 'America/Mexico_City'
       }),
       streak: {
         total: 12345,

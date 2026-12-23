@@ -32,7 +32,8 @@ describe('GenerateProfileCardsUseCase', () => {
       role: 'Full-Stack Software Engineer',
       location: 'Guadalajara, Mexico (Remote)',
       headline: 'Backend engineer',
-      website: 'https://richardmedina.dev'
+      website: 'https://richardmedina.dev',
+      timeZone: 'America/Mexico_City'
     });
 
     provider = new MemoryContributionsProvider({
@@ -96,6 +97,26 @@ describe('GenerateProfileCardsUseCase', () => {
       expect(svg).to.include('>21<');
       expect(svg).to.include('>3<');
       expect(svg).to.include('Mar 13, 2025');
+    });
+
+    it('should use the date in the profile time zone as today', async () => {
+      useCase = new GenerateProfileCardsUseCase(
+        new MemoryContributionsProvider({
+          createdAt: '2022-08-10T12:00:00Z',
+          days: [
+            { date: '2025-03-13', count: 5 },
+            { date: '2025-03-14', count: 7 }
+          ]
+        }),
+        writer,
+        new WhoamiCard(),
+        new StreakCard(),
+        'assets'
+      );
+
+      await useCase.execute(profile, new Date('2025-03-16T03:00:00Z'));
+
+      expect(writer.read('assets/streak-dark.svg')).to.not.include('No active streak');
     });
 
     it('should render the dark and the light variants with different colors', async () => {

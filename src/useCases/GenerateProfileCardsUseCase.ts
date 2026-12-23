@@ -45,7 +45,9 @@ class GenerateProfileCardsUseCase implements UseCase {
   private async buildData(profile: Profile, now: Date): Promise<CardData> {
     const result = await this.provider.fetch(profile.getLogin(), now);
 
-    const streak = StreakCalculator.calculate(result.days, DateFormatter.toISODate(now));
+    const today = DateFormatter.toISODate(now, profile.getTimeZone());
+
+    const streak = StreakCalculator.calculate(result.days, today);
 
     return { profile, streak, createdAt: result.createdAt };
   }

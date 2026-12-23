@@ -7,6 +7,7 @@ interface ProfileData {
   location: string;
   headline: string;
   website: string;
+  timeZone: string;
 }
 
 const SECURE_PREFIX = 'https://';
@@ -18,6 +19,7 @@ class Profile {
   private location: string;
   private headline: string;
   private website: string;
+  private timeZone: string;
 
   constructor(data: ProfileData) {
     this.login = data.login;
@@ -26,6 +28,7 @@ class Profile {
     this.location = data.location;
     this.headline = data.headline;
     this.website = data.website;
+    this.timeZone = data.timeZone;
   }
 
   getLogin(): string {
@@ -52,6 +55,10 @@ class Profile {
     return this.website;
   }
 
+  getTimeZone(): string {
+    return this.timeZone;
+  }
+
   validate(): void {
     this.requireFilled('login', this.login);
     this.requireFilled('name', this.name);
@@ -60,11 +67,18 @@ class Profile {
     this.requireFilled('headline', this.headline);
     this.requireFilled('website', this.website);
     this.requireSecureWebsite();
+    this.requireValidTimeZone();
   }
 
   private requireFilled(field: string, value: string): void {
     if (value.trim() === '') {
       throw new InvalidProfile(field);
+    }
+  }
+
+  private requireValidTimeZone(): void {
+    if (!Intl.supportedValuesOf('timeZone').includes(this.timeZone)) {
+      throw new InvalidProfile('timeZone');
     }
   }
 

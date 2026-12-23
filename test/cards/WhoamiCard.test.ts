@@ -18,7 +18,8 @@ describe('WhoamiCard', () => {
         role: 'Full-Stack Software Engineer · Open to work',
         location: 'Guadalajara, Mexico (Remote)',
         headline: 'Backend engineer',
-        website: 'https://richardmedina.dev'
+        website: 'https://richardmedina.dev',
+        timeZone: 'America/Mexico_City'
       }),
       streak: {
         total: 10,
@@ -135,7 +136,8 @@ describe('WhoamiCard', () => {
             role: 'Full-Stack Software Engineer · Open to work',
             location: 'Guadalajara, Mexico (Remote)',
             headline: 'Say "hi"',
-            website: 'https://richardmedina.dev'
+            website: 'https://richardmedina.dev',
+            timeZone: 'America/Mexico_City'
           })
         },
         Themes.DARK
@@ -155,7 +157,8 @@ describe('WhoamiCard', () => {
             role: 'Full-Stack Software Engineer · Open to work',
             location: 'Guadalajara, Mexico (Remote)',
             headline: 'It\'s "quoted" & <tagged>',
-            website: 'https://richardmedina.dev'
+            website: 'https://richardmedina.dev',
+            timeZone: 'America/Mexico_City'
           })
         },
         Themes.DARK
@@ -176,7 +179,8 @@ describe('WhoamiCard', () => {
             role: 'Full-Stack Software Engineer · Open to work',
             location: 'Guadalajara, Mexico (Remote)',
             headline,
-            website: 'https://richardmedina.dev'
+            website: 'https://richardmedina.dev',
+            timeZone: 'America/Mexico_City'
           })
         },
         Themes.DARK
@@ -197,7 +201,8 @@ describe('WhoamiCard', () => {
             role: 'Full-Stack Software Engineer · Open to work',
             location: 'Guadalajara, Mexico (Remote)',
             headline,
-            website: 'https://richardmedina.dev'
+            website: 'https://richardmedina.dev',
+            timeZone: 'America/Mexico_City'
           })
         },
         Themes.DARK
