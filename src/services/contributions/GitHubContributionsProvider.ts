@@ -61,19 +61,27 @@ class GitHubContributionsProvider implements ContributionsProvider {
   private buildWindows(start: Date, end: Date): TimeWindow[] {
     const windows: TimeWindow[] = [];
 
-    let from = start;
+    let from = this.startOfDay(start);
 
     while (from < end) {
-      const nextYear = this.addYear(from);
+      const next = this.addYear(from);
 
-      const to = nextYear < end ? nextYear : end;
+      const to = next < end ? new Date(next.getTime() - 1) : end;
 
       windows.push({ from, to });
 
-      from = to;
+      from = next;
     }
 
     return windows;
+  }
+
+  private startOfDay(date: Date): Date {
+    const start = new Date(date);
+
+    start.setUTCHours(0, 0, 0, 0);
+
+    return start;
   }
 
   private addYear(date: Date): Date {
